@@ -80,6 +80,12 @@ var seed={
   {id:"N-12",type:"wait",name:"Wait until 24 hours before",detail:"Wait until 24 hours before appointment start.",next:"N-13"},
   {id:"N-13",type:"sms",name:"Send appointment reminder",detail:"Reminder message, only with SMS consent.",next:"N-14"},
   {id:"N-14",type:"notify",name:"Notify assigned user",detail:"Alert the assigned salesperson.",next:""}
+ ]},
+ {id:"W-03",name:"Missed Call — Text Back",status:"Draft",trigger:"Missed Call",updated:"2026-12-16",nodes:[
+  {id:"N-21",type:"trigger",name:"Missed Call Received",detail:"A call is missed at the business number.",event:"Missed Call",next:"N-22"},
+  {id:"N-22",type:"condition",name:"SMS consent is true?",detail:"Check SMS consent before text-back.",condition:"smsConsent",next:"N-23",elseNext:"N-24"},
+  {id:"N-23",type:"sms",name:"Send missed-call text back",detail:"Text back only when consent is recorded.",message:"Hi {{contact.firstName}}, sorry we missed your call. How can we help with your remodeling project?",next:"N-24"},
+  {id:"N-24",type:"notify",name:"Alert assigned salesperson",detail:"Notify the assigned salesperson about the missed call.",next:""}
  ]}
  ],
  bookings:[
@@ -160,8 +166,11 @@ function workflowEditor(){
   nodeConfig='<div class="field"><label>Move opportunity to</label><select id="nodeStage">'+state.pipelineStages.map(function(s){return '<option '+(node.stage===s?'selected':'')+'>'+esc(s)+'</option>'}).join("")+'</select></div>';
  }else if(node.type==="notify"||node.type==="ai"){
   nodeConfig='<div class="field"><label>Internal notification / AI instruction</label><textarea id="nodeNotify">'+esc(node.message||"New lead needs follow-up.")+'</textarea></div>';
+ }else if(node.type==="trigger"){
+  var eventValue=node.event||"Contact Created";
+  nodeConfig='<div class="field"><label>Trigger event</label><select id="nodeEvent">'+["Contact Created","Form Submitted","Missed Call","Appointment Booked","Customer Replied","Opportunity Stage Changed"].map(function(v){return '<option value="'+v+'" '+(eventValue===v?"selected":"")+' >'+v+'</option>'}).join("")+'</select><span class="help">Choose the event that starts this workflow.</span></div>';
  }else{
-  nodeConfig='<div class="help">The trigger starts this workflow when the selected event occurs. Trigger event: '+esc(node.event||"Contact Created")+'.</div>';
+  nodeConfig='<div class="help">Workflow step configuration.</div>';
  }
  var branchConfig=node.type==="condition"?'<div class="field"><label>If FALSE, go to</label><select id="nodeElseNext">'+elseOptions+'</select><span class="help">Use a separate path when the condition is not met.</span></div>':"";
  var logRows=state.logs.filter(function(l){return l.workflowId===w.id}).slice(0,8).map(function(l){return '<div class="log-row"><b>'+esc(l.title)+'</b><small>'+esc(l.detail)+' · '+esc(l.time)+'</small></div>'}).join("");
@@ -255,7 +264,8 @@ function saveNode(){
  var w=selectedWf();var n=w.nodes.find(function(x){return x.id===selectedNode});if(!n)return;
  var name=document.getElementById("nodeName");var next=document.getElementById("nodeNext");if(name)n.name=name.value;if(next)n.next=next.value;
  var el;
- if(n.type==="sms"||n.type==="email"){el=document.getElementById("nodeMessage");if(el)n.message=el.value}
+ if(n.type==="trigger"){el=document.getElementById("nodeEvent");if(el){n.event=el.value;w.trigger=n.event;n.detail="Starts when "+n.event+" occurs."}}
+ else if(n.type==="sms"||n.type==="email"){el=document.getElementById("nodeMessage");if(el)n.message=el.value}
  else if(n.type==="condition"){el=document.getElementById("nodeCondition");if(el)n.condition=el.value;el=document.getElementById("nodeElseNext");if(el)n.elseNext=el.value}
  else if(n.type==="wait"){el=document.getElementById("nodeWait");if(el)n.wait=Math.max(1,Number(el.value||1))}
  else if(n.type==="tag"){el=document.getElementById("nodeTag");if(el)n.tag=el.value}
