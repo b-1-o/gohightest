@@ -1,45 +1,49 @@
-# HighLevel Practice Lab
+# Growth Systems Academy
 
-An unofficial, browser-based CRM practice simulator inspired by the general layout and workflows of a modern CRM platform. It is **not** GoHighLevel, does not use HighLevel code/assets, and does not connect to any real business accounts.
+An unofficial, browser-based learning platform and practice simulator for a Junior CRM & Marketing Automation Specialist. It is **not** GoHighLevel, Google Ads, Meta Ads or FieldPulse, and it does not connect to live business accounts.
 
-## What is included
+## Learning workspaces
 
-- Dashboard with sample CRM and campaign metrics
-- Contacts: create, edit, search, duplicate checks, source, status, owner and communication-consent fields
-- Opportunities: deal cards, pipeline stages, drag-and-drop stage changes and linked contacts
-- Workflow Builder: add and configure triggers/actions, connect steps, run a test contact through a simulated workflow and inspect execution logs
-- Conversations: simulated SMS/email threads, consent checks and STOP/unsubscribe practice
-- Calendars: create and review sample appointments
-- Forms: preview and submit a lead form, match an existing contact, and create an opportunity
-- Campaign planning and sample Google/Meta attribution
-- Reporting: CPL, CAC and ROAS calculations with sample data
-- API/Webhook lab: mock REST methods, JSON payloads, duplicate prevention, inbound lead webhook simulation, conversion-event tests, Make/Zapier connector toggles and FieldPulse job handoff
-- Training Center with practical modules
-- Browser-local persistence through localStorage
+- **Course Home & Lesson Player:** a structured 14-day curriculum with chapter objectives, explanations, official learning resources, practice checklists, knowledge questions and locally saved progress.
+- **GoHighLevel Workspace:** fictional Contacts, Opportunities, Pipelines, Workflow Builder, Conversations, Calendars, Forms and CRM settings.
+- **Google Ads Lab:** draft Search campaigns, budget and location planning, keyword ideas, negative keywords and simulated conversion events.
+- **Meta Ads Lab:** draft campaigns, audience and Lead Form planning, Pixel/CAPI event concepts and a simulated Lead Form → CRM handoff.
+- **API & Integrations Lab:** mock REST methods, JSON payloads, duplicate prevention, inbound webhook simulation, Make/Zapier practice and FieldPulse job handoff.
+- **Final Project Workshop:** an end-to-end remodeling-company workflow checklist, plus a multi-topic knowledge exam.
+- **Resource Library:** links to official HighLevel, Google, Meta, Zapier, Make and FieldPulse learning resources.
 
-## Safety and data boundaries
+## Course map
 
-Everything is fictional and runs in the browser. No real SMS, email, calls, ads, OAuth, API requests, webhooks, or FieldPulse jobs are sent or created. Do not enter real customer information, API keys, passwords, or account credentials. The app is for learning system design and practicing interface concepts; it is not an official HighLevel product and does not replace access to the actual platform.
+1. **Days 1–4 — GoHighLevel:** CRM data model, custom fields, tags, duplicate prevention, pipelines, forms, landing pages, workflows, triggers/actions/conditions, SMS/email consent, missed-call text back, calendars, qualification and AI handoff.
+2. **Days 5–6 — Google Ads:** Search campaign structure, keywords, negative keywords, geography, budgets, bidding, conversion tracking, GA4, GTM and optimization.
+3. **Days 7–8 — Meta Ads:** Business Suite, Ads Manager, audience planning, lead generation, Pixel, Conversions API, retargeting and CRM lead sync.
+4. **Days 9–11 — Integrations:** HTTP/REST, JSON, authentication, webhooks, Zapier, Make, FieldPulse, Thumbtack integration options, duplicate prevention and troubleshooting.
+5. **Days 12–14 — Business workflow:** lead-to-project mapping, sales handoff, CPL, CAC, ROAS, reporting, final build and assessment.
+
+## Progress and data
+
+- Course completion, lesson answers, checklists, exam answers, campaign drafts and practice records are saved in the current browser through `localStorage`.
+- The existing CRM simulator records and workflow examples remain in the same browser storage; adding the Academy does not reset that data.
+- Use fictional examples only. Do not enter real customer information, API keys, passwords or account credentials.
+
+## Simulation boundaries
+
+No real SMS, email, calls, ads, OAuth connections, API requests, webhooks or FieldPulse jobs are sent or created. Campaigns and integrations are local teaching simulations. The labs teach concepts and operating logic; they do not replace hands-on access to the real products or their current account-specific interfaces and policies.
 
 ## Run locally
 
-Open `index.html` in a browser. There is no build step and no external dependency.
-
-For a local web server:
+Open `index.html` through a local static server so the curriculum and stylesheet load correctly:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then visit `http://localhost:4173`.
+Then open `http://localhost:4173`.
 
-## GitHub Pages deployment
+## GitHub Pages
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. Push to `main`. The included Pages workflow publishes the static app.
-4. The project URL will follow the pattern `https://<github-username>.github.io/<repository-name>/`.
+The included Pages workflow publishes the repository root. Ensure **Settings → Pages → Build and deployment → GitHub Actions** is selected, then push to `main`.
 
-## Automated check
+## Automated checks
 
-The GitHub Actions workflow extracts the inline JavaScript and asks Node.js to parse it. It does not install app dependencies.
+GitHub Actions parses the main inline application JavaScript and the separate curriculum data file. It also verifies that the Academy stylesheet and curriculum script are referenced by the page.
