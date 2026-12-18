@@ -112,7 +112,8 @@ function handle(action,el,ctx){
  ["Consent is opt-in by default",a.lpConsentDefault==="Unchecked; customer actively opts in"],
  ["CRM duplicate handling and project Opportunity",a.crmContact&&a.crmContact.indexOf("Match by phone")===0&&a.crmOpportunity&&a.crmOpportunity.indexOf("Create one new")===0],
  ["Workflow has consent, owner notification and task",a.wfConsent==="Consent = true AND DND = false"&&a.wfNotify==="Notify assigned owner with lead details"&&a.wfTask==="Create task if no appointment is booked"],
- ["End-to-end test lead submitted",s.leadSubmitted]
+ ["End-to-end test lead submitted",s.leadSubmitted],
+ ["Completed within 20-minute limit",Date.now()<=s.deadline]
  ];var score=checks.filter(function(x){return x[1]}).length,lines=checks.map(function(x,i){return (x[1]?"PASS":"REVIEW")+" — "+x[0]}),report="CAREER SIMULATION ASSESSMENT\n"+scenario.title+"\nScore: "+score+"/"+checks.length+" ("+Math.round(score/checks.length*100)+"%)\n\n"+lines.join("\n")+"\n\nSubmitted: "+new Date().toLocaleString()+"\nNote: local simulation; no real ad account or external CRM was connected.";s.report=report;s.finished=true;s.score=score;s.maxScore=checks.length;ctx.save();ctx.render();ctx.toast("Assessment graded: "+score+"/"+checks.length);return true}
  if(action==="career-copy-report"){var e=document.getElementById("career-report");if(e){e.select();document.execCommand("copy");ctx.toast("Report copied.")}return true}
  if(action==="career-share-report"){var url=location.origin+location.pathname+"#assessment="+encodeURIComponent(btoa(unescape(encodeURIComponent(s.report||""))));var el2=document.getElementById("career-share-url");if(el2)el2.textContent=url;try{navigator.clipboard.writeText(url)}catch(e){}ctx.toast("Shareable report link created. It contains the assessment text, not private CRM records.");return true}
